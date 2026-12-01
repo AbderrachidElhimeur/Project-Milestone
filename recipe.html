@@ -23,7 +23,7 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="interactive-recipe">
     <section class="card">
       <h1>Moroccan Chicken Tagine</h1>
       <p>A comforting Moroccan dish made with tender chicken, fragrant spices, green olives, and preserved lemon. Serve it with fresh bread to enjoy the delicious sauce.</p>
@@ -32,6 +32,13 @@
     </section>
 
     <section class="card">
+      <h2>Recipe Text Size</h2>
+      <label for="recipe-size">Adjust text size:</label>
+      <input type="range" id="recipe-size" min="14" max="26" value="16" step="1">
+      <output id="recipe-size-value" for="recipe-size">16 px</output>
+    </section>
+
+    <section class="card" id="recipe-ingredients">
       <h2>Ingredients</h2>
       <ul>
         <li>4 chicken thighs or 4 chicken pieces</li>
@@ -53,6 +60,19 @@
     </section>
 
     <section class="card">
+      <h2>My Shopping List</h2>
+      <form id="shopping-form">
+        <div class="form-field">
+          <label for="shopping-input">Ingredient to buy</label>
+          <input type="text" id="shopping-input" maxlength="100" required>
+        </div>
+        <button type="submit" class="button-link">Add ingredient</button>
+      </form>
+      <p id="shopping-status" role="status"></p>
+      <ul id="shopping-list"></ul>
+    </section>
+
+    <section class="card" id="recipe-instructions">
       <h2>Instructions</h2>
       <ol>
         <li><strong>Season the chicken:</strong> In a bowl, mix the ginger, cumin, paprika, turmeric, black pepper, and salt. Rub the spices over the chicken.</li>
@@ -66,7 +86,8 @@
 
     <section class="card" id="recipe-tip">
       <h2>Moroccan Cooking Tip</h2>
-      <p>Preserved lemon has a strong, salty flavor, so rinse it before using and add extra salt only after tasting the sauce. If you do not have preserved lemon, use a little fresh lemon zest and juice as a substitute.</p>
+      <p id="cooking-tip" aria-live="polite">Preserved lemon has a strong, salty flavor, so rinse it before using and add extra salt only after tasting the sauce. If you do not have preserved lemon, use a little fresh lemon zest and juice as a substitute.</p>
+      <button type="button" id="next-tip" class="button-link">Show another tip</button>
     </section>
 
     <p><a class="button-link" href="project.html">Back to Projects</a></p>
@@ -75,5 +96,6 @@
   <footer class="site-footer">
     <p>Moroccan Chicken Tagine | Portfolio Recipe Project</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>

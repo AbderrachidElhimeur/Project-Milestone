@@ -318,3 +318,21 @@ legend { color: var(--color-navy); font-weight: 700; padding: 0 6px; }
 .form-error { color: #b91c1c; font-size: 0.95rem; margin: 4px 0 0; }
 .form-error:empty, #form-status:empty { display: none; }
 .form-hint { color: var(--color-muted); font-size: 0.95rem; }
+
+/* Recipe interactivity: keep new styles limited to the recipe page. */
+.interactive-recipe #recipe-size {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  accent-color: var(--color-blue);
+  margin: var(--space-1) 0;
+}
+.interactive-recipe #shopping-list li {
+  margin-bottom: var(--space-1);
+}
+.interactive-recipe #shopping-list button {
+  margin: 4px 0 4px 12px;
+}
+.interactive-recipe #shopping-status:empty {
+  display: none;
+}
