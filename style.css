@@ -336,3 +336,33 @@ legend { color: var(--color-navy); font-weight: 700; padding: 0 6px; }
 .interactive-recipe #shopping-status:empty {
   display: none;
 }
+
+/* Contact dropdown and GitHub profile use the existing portfolio design. */
+#contact-form select {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  padding: 10px 12px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+}
+#contact-form select[aria-invalid="true"] { border: 2px solid #b91c1c; }
+#contact-form select:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}
+#github-profile .github-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-2);
+}
+#github-profile .github-stats div {
+  padding: var(--space-2);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+#github-profile dt { font-weight: 600; }
+#github-profile dd { margin: 0; color: var(--color-navy); font-size: 1.5rem; }

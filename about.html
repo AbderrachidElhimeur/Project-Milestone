@@ -52,16 +52,53 @@
             <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
             <p id="email-error" class="form-error" aria-live="polite"></p>
           </div>
+          <div class="form-field">
+            <label for="contact-phone">Phone number (optional)</label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+            <p id="phone-error" class="form-error" aria-live="polite"></p>
+          </div>
         </fieldset>
+        <div class="form-field">
+          <label for="contact-reason">Reason for contacting <span aria-hidden="true">*</span></label>
+          <select id="contact-reason" name="reason" required aria-describedby="reason-error">
+            <option value="">Select a reason</option>
+            <option>Job opportunity</option>
+            <option>Internship opportunity</option>
+            <option>Project collaboration</option>
+            <option>Website feedback</option>
+            <option>General inquiry</option>
+            <option>Other</option>
+          </select>
+          <p id="reason-error" class="form-error" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+          <input id="contact-subject" name="subject" type="text" required aria-describedby="subject-error">
+          <p id="subject-error" class="form-error" aria-live="polite"></p>
+        </div>
         <div class="form-field">
           <label for="contact-message">Message <span aria-hidden="true">*</span></label>
           <textarea id="contact-message" name="message" rows="5" required aria-describedby="message-error"></textarea>
           <p id="message-error" class="form-error" aria-live="polite"></p>
         </div>
-        <p class="form-hint">All fields are required. Submitting opens your email application; the website does not store or send messages directly.</p>
+        <p class="form-hint">Fields marked with an asterisk are required. Phone number is optional. Submitting opens your email application; the website does not store or send messages directly.</p>
         <button class="button-link" type="submit">Prepare email</button>
         <p id="form-status" role="status" aria-live="polite"></p>
       </form>
+    </section>
+    <section class="card" id="github-profile">
+      <h2>My GitHub Profile</h2>
+      <p id="github-status" role="status">Loading GitHub profile...</p>
+      <div id="github-details" hidden>
+        <h3 id="github-name"></h3>
+        <p id="github-login"></p>
+        <dl class="github-stats">
+          <div><dt>Public repositories</dt><dd id="github-repos"></dd></div>
+          <div><dt>Followers</dt><dd id="github-followers"></dd></div>
+        </dl>
+      </div>
+      <a class="button-link" href="https://github.com/AbderrachidElhimeur">View GitHub Profile</a>
+      <button class="button-link" type="button" id="github-refresh">Refresh profile</button>
     </section>
     <section class="card">
       <h2>Design Choices</h2>
@@ -72,16 +109,33 @@
     <p>Abderrachid Elhimeur | Portfolio</p>
   </footer>
   <script>
-    // Validate each field and connect errors to its input for screen readers.
+    // Validate contact fields and show accessible errors without reloading.
     const contactForm = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
     const fields = [
-      { input: document.getElementById('contact-name'), error: document.getElementById('name-error'), message: 'Please enter your name.' },
-      { input: document.getElementById('contact-email'), error: document.getElementById('email-error'), message: 'Please enter a valid email address.' },
-      { input: document.getElementById('contact-message'), error: document.getElementById('message-error'), message: 'Please enter a message.' }
-    ];
+      { name: 'name', message: 'Please enter your name.' },
+      { name: 'email', message: 'Please enter a valid email address.' },
+      { name: 'phone', message: 'Please enter a valid phone number (7 to 15 digits).' },
+      { name: 'reason', message: 'Please select a reason for contacting me.' },
+      { name: 'subject', message: 'Please enter a subject.' },
+      { name: 'message', message: 'Please enter a message.' }
+    ].map(field => ({
+      ...field,
+      input: document.getElementById('contact-' + field.name),
+      error: document.getElementById(field.name + '-error')
+    }));
+
     function checkField(field) {
       const input = field.input;
-      const valid = input.value.trim() !== '' && (input.type !== 'email' || input.validity.valid);
+      const value = input.value.trim();
+      let valid = !input.required || value !== '';
+      if (field.name === 'email') {
+        valid = valid && input.validity.valid;
+      }
+      if (field.name === 'phone' && value !== '') {
+        const digits = value.replace(/\D/g, '');
+        valid = /^\+?[\d\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+      }
       field.error.textContent = valid ? '' : field.message;
       if (valid) {
         input.removeAttribute('aria-invalid');
@@ -90,27 +144,43 @@
       }
       return valid;
     }
-    fields.forEach(field => field.input.addEventListener('input', () => {
+
+    // Clear errors as the visitor corrects the fields, including the dropdown.
+    function correctField(field) {
       if (field.input.hasAttribute('aria-invalid')) checkField(field);
-    }));
+      if (status.dataset.invalid === 'true' &&
+          !fields.some(item => item.input.hasAttribute('aria-invalid'))) {
+        status.textContent = '';
+        delete status.dataset.invalid;
+      }
+    }
+    fields.forEach(field => {
+      field.input.addEventListener('input', () => correctField(field));
+      field.input.addEventListener('change', () => correctField(field));
+    });
+
     contactForm.addEventListener('submit', event => {
       event.preventDefault();
       const results = fields.map(checkField);
       const firstInvalid = results.indexOf(false);
-      const status = document.getElementById('form-status');
       if (firstInvalid !== -1) {
+        status.dataset.invalid = 'true';
         status.textContent = 'Please correct the highlighted fields before continuing.';
         fields[firstInvalid].input.focus();
         return;
       }
-      const name = fields[0].input.value.trim();
-      const email = fields[1].input.value.trim();
-      const message = fields[2].input.value.trim();
-      const subject = encodeURIComponent('Portfolio contact from ' + name);
-      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      delete status.dataset.invalid;
+      const values = Object.fromEntries(fields.map(field => [field.name, field.input.value.trim()]));
+      const subject = encodeURIComponent(values.subject.replace(/[\r\n]/g, ' '));
+      const body = encodeURIComponent(
+        'Name: ' + values.name + '\nEmail: ' + values.email +
+        '\nPhone: ' + (values.phone || 'Not provided') +
+        '\nReason: ' + values.reason + '\n\n' + values.message
+      );
       status.textContent = 'Opening your email application to send your message.';
       window.location.href = 'mailto:aelhimeur@my.campus.edu?subject=' + subject + '&body=' + body;
     });
   </script>
+  <script src="github-profile.js"></script>
 </body>
 </html>

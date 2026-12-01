@@ -1,6 +1,6 @@
 // Change the cooking tip each time the visitor clicks the button.
 const cookingTip = document.getElementById('cooking-tip');
-const tipButton = document.getElementById('next-tip');
+const tipButton = document.querySelector('#next-tip');
 const cookingTips = [
   cookingTip.textContent,
   'Cook the chicken slowly for a more tender texture.',
