@@ -1,4 +1,4 @@
-// Change the cooking tip each time the visitor clicks the button.
+// Change the cpoking tip each time the vistor clicks the button.
 const cookingTip = document.getElementById('cooking-tip');
 const tipButton = document.querySelector('#next-tip');
 const cookingTips = [
@@ -33,7 +33,7 @@ function updateTextSize() {
 sizeSlider.addEventListener('input', updateTextSize);
 updateTextSize();
 
-// Create shopping list items and give each one a remove button.
+// Create shooping list items and give each one a remove buttn.
 const shoppingForm = document.getElementById('shopping-form');
 const shoppingInput = document.getElementById('shopping-input');
 const shoppingList = document.getElementById('shopping-list');
@@ -74,5 +74,5 @@ shoppingForm.addEventListener('submit', event => {
   shoppingInput.focus();
 });
 
-// Start with a few ingredients from the recipe.
+// Start with a few ingredeints from the recpe.
 ['Chicken', 'Green olives', 'Preserved lemon'].forEach(addIngredient);
